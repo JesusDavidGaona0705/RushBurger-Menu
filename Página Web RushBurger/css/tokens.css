@@ -1,0 +1,58 @@
+/* Tokens de diseño "App de delivery premium" - RushBurger
+   Pares de contraste (AA) verificados por script: ver capturas/contraste.txt */
+:root {
+  /* Color: superficies */
+  --bg: #faf8f4;            /* crema cálido */
+  --surface: #ffffff;
+  --ph: #f3eee6;            /* fondo de "Foto pendiente" y controles tenues */
+  --line: rgba(18, 18, 18, 0.08);
+  --line-strong: rgba(18, 18, 18, 0.16);
+  --line-field: #8c857a;   /* borde de campos de formulario: >= 3:1 (WCAG 1.4.11) */
+
+  /* Color: texto */
+  --ink: #121212;
+  --ink-2: #5a5348;         /* secundario, gris cálido */
+  --ink-3: #6b6458;         /* terciario (>= 4.5:1 sobre crema, blanco y --ph) */
+
+  /* Color: marca. Amarillo SOLO en acciones; rojo SOLO en etiquetas y alertas */
+  --yellow: #edb813;
+  --yellow-press: #d9a60b;
+  --on-yellow: #121212;
+  --red: #9b131e;
+  --red-tint: #f9ebec;
+
+  /* Estado (texto sobre blanco o su tinte) */
+  --ok: #1b6e3f;
+  --ok-tint: #e5f2ea;
+
+  /* Tipografía */
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-ui: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 28px;
+  --fs-2xl: 40px;
+
+  /* Forma */
+  --r-ctl: 12px;
+  --r-card: 20px;
+  --r-sheet: 24px;
+  --gutter: 20px;
+  --tap: 44px;
+
+  /* Sombras suaves en capas (tinte cálido, nunca negro duro) */
+  --sh-1: 0 1px 2px rgba(60, 40, 10, 0.05), 0 2px 8px rgba(60, 40, 10, 0.05);
+  --sh-2: 0 2px 4px rgba(60, 40, 10, 0.05), 0 8px 24px rgba(60, 40, 10, 0.1);
+  --sh-3: 0 4px 8px rgba(60, 40, 10, 0.08), 0 24px 56px rgba(60, 40, 10, 0.2);
+
+  /* Movimiento (solo transform y opacity) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-fast: 140ms;
+  --t-pop: 250ms;
+  --t-sheet: 300ms;
+
+  color-scheme: light;
+}

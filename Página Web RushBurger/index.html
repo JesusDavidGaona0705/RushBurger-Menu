@@ -1,475 +1,291 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RushBurger - Menú Digital</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500&display=swap"
-        rel="stylesheet">
-    <script src="https://unpkg.com/scrollreveal"></script>
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RushBurger | Menú y pedidos</title>
+  <meta name="description" content="Menú de RushBurger: hamburguesas, perros calientes, salchipapas, patacones, picadas y bebidas. Pide desde tu mesa o a domicilio por solo $1.000.">
+  <meta name="theme-color" content="#121212">
 
+  <!-- Open Graph con URLs absolutas del dominio publicado (Vercel). Si cambia el dominio, actualizar og:url y og:image. -->
+  <meta property="og:url" content="https://rushburger-menu.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="RushBurger">
+  <meta property="og:title" content="RushBurger | Sabor que acelera tus sentidos">
+  <meta property="og:description" content="Hamburguesas, patacones, salchipapas y más. Mira el menú y haz tu pedido desde la mesa o a domicilio.">
+  <meta property="og:image" content="https://rushburger-menu.vercel.app/img/burger_doble_carne.webp">
+  <meta property="og:image:alt" content="Burger Doble Carne de RushBurger">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preload" as="image" href="img/burger_doble_carne.webp">
+</head>
 <body>
 
-    <header class="hero">
-        <div class="hero-content">
-            <h1 class="hero-logo">RushBurger</h1>
-            <p class="hero-slogan">Sabor que Acelera tus Sentidos</p>
-        </div>
-        <a href="#menu" class="scroll-down-arrow">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="w-6 h-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
-            </svg>
+<!-- Set de íconos de línea (estilo Lucide: trazo 2, extremos redondeados). Un solo set para toda la app. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#menu">Saltar al menú</a>
+
+<div id="app">
+  <header class="hero">
+    <div class="hero-cover">
+      <img src="img/burger_doble_carne.webp" width="800" height="600" alt="Burger Doble Carne de RushBurger servida con queso y lechuga" fetchpriority="high">
+      <div class="hero-actions">
+        <a class="round-btn" href="https://wa.me/573212915763" target="_blank" rel="noopener" aria-label="Escribir a RushBurger por WhatsApp">
+          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-chat"/></svg>
         </a>
-    </header>
+        <a class="round-btn" href="tel:+573212915763" aria-label="Llamar a RushBurger al 321 291 5763">
+          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-phone"/></svg>
+        </a>
+      </div>
+    </div>
 
-    <nav class="category-nav" id="menu-nav">
-        <div class="nav-container">
-            <a href="#hamburguesas">Hamburguesas</a>
-            <a href="#perros">Perros Calientes</a>
-            <a href="#salchipapas">Salchipapas</a>
-            <a href="#patacones">Patacones</a>
-            <a href="#picadas">Picadas y demás</a>
-            <a href="#bebidas">Bebidas</a>
+    <div class="wrap">
+      <section class="rest" aria-labelledby="rest-name">
+        <div class="rest-logo"><img src="favicon.svg" alt="" width="22" height="28"></div>
+        <div class="rest-info">
+          <h1 id="rest-name">RushBurger</h1>
+          <!-- PENDIENTE: se ocultan "Abierto" y "25-35 min" porque eran datos de ejemplo. Volver a ponerlos solo cuando el dueño confirme el horario real y el tiempo estimado. -->
+          <p class="rest-status"><span class="rest-sub">Sabor que acelera tus sentidos</span></p>
         </div>
-    </nav>
+        <ul class="rest-meta" aria-label="Datos del servicio">
+          <li><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-bike"/></svg>Domicilio $1.000</li>
+          <li class="meta-chip" id="mesa-badge" hidden></li>
+        </ul>
+      </section>
 
-    <main class="menu-container" id="menu">
+      <button type="button" class="order-pill" id="order-pill" hidden></button>
 
-        <section id="hamburguesas" class="menu-category">
-            <h2 class="category-title">Hamburguesas</h2>
-            <p class="category-description highlight-note">Todas nuestras hamburguesas incluyen porción de papas a la
-                francesa.</p>
-            <div class="product-grid">
-                <div class="product-card">
-                    <img src="Images\burger_sencilla.jpg" alt="Burger Sencilla">
-                    <div class="product-info">
-                        <h3>Burger Sencilla</h3>
-                        <p>La clásica de la casa con ingredientes frescos y nuestras salsas clásicas.</p>
-                        <span class="price">$15.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\burger_mixta.jpg"
-                        alt="Burger Mixta">
-                    <div class="product-info">
-                        <h3>Burger Mixta</h3>
-                        <p>Combinación perfecta de carne de res y pollo para un sabor único.</p>
-                        <span class="price">$19.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\burger_doble_carne.jpg" alt="Burger Doble Carne">
-                    <div class="product-info">
-                        <h3>Burger Doble Carne</h3>
-                        <p>Para los que no se conforman. Doble porción de nuestra carne.</p>
-                        <span class="price">$20.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\burger_pollo.jpg"
-                        alt="Burger de Pollo">
-                    <div class="product-info">
-                        <h3>Burger de Pollo</h3>
-                        <p>Pechuga de pollo a la plancha, jugosa y llena de sabor.</p>
-                        <span class="price">$15.000</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <form class="search" role="search" id="search-form" autocomplete="off">
+        <label for="search" class="sr-only">Buscar en el menú</label>
+        <svg class="ico search-ico" width="20" height="20" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Buscar burger, patacón, cerveza" enterkeyhint="search">
+        <button type="button" class="search-clear" id="search-clear" aria-label="Borrar búsqueda" hidden>
+          <svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </form>
+    </div>
+  </header>
 
-        <section id="perros" class="menu-category">
-            <h2 class="category-title">Perros Calientes</h2>
-            <div class="product-grid">
-                <div class="product-card">
-                    <img src="Images\perro_sencillo.jpg"
-                        alt="Perro Sencillo">
-                    <div class="product-info">
-                        <h3>Perro Sencillo</h3>
-                        <p>Salchicha en pan suave con nuestras salsas clásicas.</p>
-                        <span class="price">$6.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\perro_doble_salchicha.jpg"
-                        alt="Perro Doble Salchicha">
-                    <div class="product-info">
-                        <h3>Perro Doble Salchicha</h3>
-                        <p>Doble sabor, doble placer. ¡No te quedes con hambre!</p>
-                        <span class="price">$7.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\perro_carne.jpg"
-                        alt="Perro con Carne">
-                    <div class="product-info">
-                        <h3>Perro con Carne</h3>
-                        <p>Deliciosa carne desmechada sobre nuestra salchicha especial.</p>
-                        <span class="price">$10.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\perro_pollo.jpg"
-                        alt="Perro con Pollo">
-                    <div class="product-info">
-                        <h3>Perro con Pollo</h3>
-                        <p>Jugoso pollo desmechado para una combinación irresistible.</p>
-                        <span class="price">$10.000</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <div class="chips-bar" id="chips-bar">
+    <div class="chips-inner">
+      <button type="button" class="chips-search" id="chips-search" aria-label="Ir al buscador">
+        <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-search"/></svg>
+      </button>
+      <div class="chips-scroll" id="chips-scroll">
+        <div class="chips" id="chips" role="tablist" aria-label="Categorías del menú">
+          <span class="chips-indicator" id="chips-indicator" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <section id="salchipapas" class="menu-category">
-            <h2 class="category-title">Salchipapas</h2>
-            <div class="product-grid">
-                <div class="product-card">
-                    <img src="Images/salchipapa_francesa.jpg" alt="Salchipapa a la francesa">
-                    <div class="product-info">
-                        <h3>Salchipapa a la Francesa</h3>
-                        <p>Papas a la francesa crujientes con salchicha y salsas clásicas.</p>
-                        <span class="price">$15.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\Salchipapa_amarilla.jpg" alt="Salchipapa criolla">
-                    <div class="product-info">
-                        <h3>Salchipapa Papa Criolla</h3>
-                        <p>El sabor de nuestra tierra con papa criolla amarilla, salchicha, queso y vegetales.</p>
-                        <span class="price">$17.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\salchipollo_papa_francesa.jpg"
-                        alt="Salchipollo a la francesa">
-                    <div class="product-info">
-                        <h3>Salchipollo a la Francesa</h3>
-                        <p>Papas a la francesa con pollo desmechado, salchicha, queso y vegetales.</p>
-                        <span class="price">$21.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\salchipollo_papa_amarilla.jpg"
-                        alt="Salchipollo criolla">
-                    <div class="product-info">
-                        <h3>Salchipollo Papa Criolla</h3>
-                        <p>La combinación perfecta con papa criolla, pollo, salchicha, queso y vegetales.</p>
-                        <span class="price">$23.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images/choripapa.jpeg">
-                    <div class="product-info">
-                        <h3>Choripapa</h3>
-                        <p>Papas crujientes acompañadas de chorizo criollo ahumado y queso.</p>
-                        <span class="price">$23.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="https://via.placeholder.com/400x300.png/6b6969/FFFFFF?text=Choripollo" alt="Choripollo">
-                    <div class="product-info">
-                        <h3>Choripollo</h3>
-                        <p>Deliciosa combinación de papas, pollo desmechado y auténticos chorizos criollos ahumados.</p>
-                        <span class="price">$30.000</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <section class="featured" id="featured" aria-labelledby="featured-title" hidden>
+    <div class="wrap featured-head">
+      <h2 id="featured-title">Los más pedidos</h2>
+      <!-- PENDIENTE: la etiqueta "Más pedido" es de ejemplo en tres productos (ver menu-data.js). -->
+    </div>
+    <div class="featured-list" id="featured-list" tabindex="-1"></div>
+  </section>
 
-        <section id="patacones" class="menu-category">
-            <h2 class="category-title">Patacones</h2>
-            <div class="product-grid">
-                <div class="product-card">
-                    <img src="Images\patacon_campesino.jpg"
-                        alt="Patacón Campesino">
-                    <div class="product-info">
-                        <h3>Patacón Campesino</h3>
-                        <p>Vegetales, pollo desmechado, queso fundido, maíz, huevos de codorniz, salsa tártara.</p>
-                        <span class="price">$25.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\patacon_ranchero.jpg"
-                        alt="Patacón Ranchero">
-                    <div class="product-info">
-                        <h3>Patacón Ranchero</h3>
-                        <p>Carne desmechada, pico gallo, queso fundido, chorizo santarrosano, tocineta, salsa tártara.
-                        </p>
-                        <span class="price">$30.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images/patacon_mixto.jpg" alt="Patacón Mixto">
-                    <div class="product-info">
-                        <h3>Patacón Mixto</h3>
-                        <p>Pollo, carne, chorizo, queso fundido, salsa tártara.</p>
-                        <span class="price">$30.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\Patacon_Tropikunch.jpeg"
-                        alt="Patacón Tropikrunch">
-                    <div class="product-info">
-                        <h3>Patacón Tropikrunch</h3>
-                        <p>Pollo, salchicha ranchera premium, maíz, queso fundido, salsa tártara.</p>
-                        <span class="price">$27.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\patacon_pataki.jpg"
-                        alt="Patacón Pataki">
-                    <div class="product-info">
-                        <h3>Patacón Pataki</h3>
-                        <p>Pollo, queso fundido, maíz, chorizo satarrosano, salsa tártara.</p>
-                        <span class="price">$25.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\patacon_coloso.jpg"
-                        alt="Patacón Coloso">
-                    <div class="product-info">
-                        <h3>Patacón Coloso</h3>
-                        <p>Pollo, huevos de codorniz, queso fundido, salchicha ranchera, tocineta, salsa rosada.</p>
-                        <span class="price">$25.000</span>
-                    </div>
-                </div>
+  <main id="menu" class="menu wrap" tabindex="-1">
+    <p class="sr-only" id="menu-status" role="status" aria-live="polite"></p>
+    <div id="panels"></div>
+    <section id="search-results" class="panel" aria-label="Resultados de búsqueda" hidden></section>
+  </main>
 
-                <div class="product-card">
-                    <img src="Images\patacon_burger.jpg"
-                        alt="Patacón Burger">
-                    <div class="product-info">
-                        <h3>Patacón Burger</h3>
-                        <p>Para los que desean una hamburguesa, pero al estilo patacón, no lleva croqueta de carne, si no carne desmechada.</p>
-                        <span class="price">$16.000</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <footer class="footer" id="contacto">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Contacto</h2>
+          <p><a class="footer-link" href="tel:+573212915763">Llamar al 321 291 5763</a></p>
+          <p><a class="footer-link" href="https://wa.me/573212915763" target="_blank" rel="noopener">WhatsApp 321 291 5763</a></p>
+        </div>
+        <div>
+          <h2>Domicilios</h2>
+          <p>Costo de domicilio: $1.000 COP. Pagas al recibir.</p>
+        </div>
+        <div>
+          <h2>Dónde y cuándo</h2>
+          <!-- PENDIENTE: el dueño debe entregar estos datos. No se inventan. -->
+          <p>Dirección <span class="pending">pendiente</span></p>
+          <p>Horario <span class="pending">pendiente</span></p>
+          <p>Redes sociales <span class="pending">pendiente</span></p>
+        </div>
+      </div>
+      <p class="copy">&copy; 2026 RushBurger</p>
+    </div>
+  </footer>
+</div>
 
-        <section id="picadas" class="menu-category">
-            <h2 class="category-title">Picadas y demás</h2>
-            <div class="product-grid">
-                <div class="product-card">
-                    <img src="Images\alitas.jpg">
-                    <div class="product-info">
-                        <h3>Alitas a la BBQ</h3>
-                        <p>Jugosas alitas bañadas en nuestra salsa BBQ, con papas fritas.</p>
-                        <span class="price">$14.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\costillas.jpg"
-                        alt="Costillas BBQ">
-                    <div class="product-info">
-                        <h3>Costillas a la BBQ</h3>
-                        <p>Tiernas costillas de cerdo y bañadas en salsa BBQ, con papa frita.</p>
-                        <span class="price">$15.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images/Canastas_platano.jpg" alt="Canastas de Plátano">
-                    <div class="product-info">
-                        <h3>Canastas de Plátano</h3>
-                        <p>Carne desmechada, queso, pico gallo y salsa tártara sobre canastas de patacón.</p>
-                        <span class="price">$18.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images/maicito.jpeg">
-                    <div class="product-info">
-                        <h3>Maicito</h3>
-                        <p>Maíz, queso fundido, pollo desmechado, tocineta, chorizo, salsa tártara.</p>
-                        <span class="price">$25.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\picada_de_40.jpg"
-                        alt="Picada para dos">
-                    <div class="product-info">
-                        <h3>Picada (2 personas)</h3>
-                        <p>Una selección de nuestras mejores carnes de cerdo, respechuga y acompañantes como salchicha, chorizo para compartir.</p>
-                        <span class="price">$40.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\Picada_de_50.jpeg"
-                        alt="Picada para tres">
-                    <div class="product-info">
-                        <h3>Picada (3 personas)</h3>
-                        <p>Más grande, para que nadie se quede con ganas. ¡Ideal para grupos!</p>
-                        <span class="price">$50.000</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+<!-- Barra flotante del carrito -->
+<div class="cartbar" id="cartbar" data-visible="false">
+  <button type="button" class="cartbar-btn" id="cartbar-btn" aria-haspopup="dialog" tabindex="-1">
+    <span class="cartbar-count" id="cartbar-count" aria-hidden="true">0</span>
+    <span class="cartbar-sum" id="cartbar-sum" role="status" aria-live="polite" aria-atomic="true"></span>
+    <span class="cartbar-cta">Ver pedido<svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+  </button>
+</div>
 
-        <section id="bebidas" class="menu-category">
-            <h2 class="category-title">Bebidas</h2>
+<!-- Ficha del producto: hoja inferior en móvil, modal centrado en pantallas grandes -->
+<div class="layer" id="pd-root" hidden>
+  <div class="layer-backdrop" id="pd-backdrop"></div>
+  <section class="sheet pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pd-title" tabindex="-1">
+    <div class="pd-media" id="pd-media">
+      <span class="grip grip-over" aria-hidden="true"></span>
+      <div class="media" id="pd-photo"></div>
+      <button type="button" class="round-btn pd-close" id="pd-close" aria-label="Cerrar ficha del producto">
+        <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body pd-body">
+      <div class="pd-head">
+        <h2 id="pd-title"></h2>
+        <p class="pd-price" id="pd-price"></p>
+      </div>
+      <div class="pd-tags" id="pd-tags"></div>
+      <p class="pd-desc" id="pd-desc"></p>
+      <p class="pd-incart" id="pd-incart" hidden></p>
+      <div class="field">
+        <label for="pd-note">Nota para la cocina (opcional)</label>
+        <input id="pd-note" type="text" maxlength="80" placeholder="Sin cebolla, poca sal">
+      </div>
+    </div>
+    <div class="sheet-foot pd-foot">
+      <div class="qty qty-lg" role="group" aria-label="Cantidad">
+        <button type="button" id="pd-dec" aria-label="Quitar uno"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <output id="pd-qty" aria-live="polite">1</output>
+        <button type="button" id="pd-inc" aria-label="Agregar uno más"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+      <button type="button" class="btn btn-primary btn-grow" id="pd-add">Agregar</button>
+    </div>
+  </section>
+</div>
 
-            <h3 class="beverage-group-subtitle">Personales</h3>
-            <div class="product-grid">
-                <div class="product-card">
-                    <img src="Images\coca_personal.jpg"
-                        alt="Coca Cola">
-                    <div class="product-info">
-                        <h3>Coca Cola 400 ml</h3>
-                        <p>La clásica para acompañar tu comida.</p>
-                        <span class="price">$4.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\postobon_personal.jpg">
-                    <div class="product-info">
-                        <h3>Postobon 500 ml</h3>
-                        <p>Elige tu sabor favorito.</p>
-                        <span class="price">$3.500</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="https://www.coca-cola.com/content/dam/onexp/co/es/brands/quatro/card_botella.jpg"
-                        alt="Cuatro 400 ml">
-                    <div class="product-info">
-                        <h3>Quatro 400 ml</h3>
-                        <p>El sabor original de la toronja, pero más refrescante.</p>
-                        <span class="price">$3.500</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="https://www.sanpalesteparrilla.com/wp-content/uploads/62d0796071857169132966.webp" alt="Jugo Hit">
-                    <div class="product-info">
-                        <h3>Jugo Hit 500 ml</h3>
-                        <p>Refrescante jugo de frutas.</p>
-                        <span class="price">$3.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="https://gaseosaspool.com/wp-content/uploads/2023/09/AGUA-600.png" alt="Agua">
-                    <div class="product-info">
-                        <h3>Agua Pool 600 ml</h3>
-                        <p>Para hidratarte.</p>
-                        <span class="price">$2.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="https://i.pinimg.com/1200x/a8/e7/bc/a8e7bce415df43bf67862bbeed38a2df.jpg"
-                        alt="Cerveza Poker">
-                    <div class="product-info">
-                        <h3>Cerveza Poker 269 ml</h3>
-                        <p>El amigo que une a los amigos.</p>
-                        <span class="price">$5.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\aguila.jpg"
-                        alt="Cerveza Águila">
-                    <div class="product-info">
-                        <h3>Cerveza Águila 269 ml</h3>
-                        <p>La cerveza que celebra lo que somos.</p>
-                        <span class="price">$5.000</span>
-                    </div>
-                </div>
-            </div>
+<!-- Carrito: hoja inferior (móvil), modal (tablet) o panel lateral fijo (escritorio) -->
+<div class="layer" id="sheet-root" hidden>
+  <div class="layer-backdrop" id="sheet-backdrop"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+    <div class="sheet-head" id="sheet-head">
+      <span class="grip" aria-hidden="true"></span>
+      <div class="sheet-title-row">
+        <h2 id="sheet-title">Tu pedido</h2>
+        <button type="button" class="round-btn round-btn-flat" id="sheet-close" aria-label="Cerrar pedido">
+          <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-body" id="sheet-body">
+      <ul class="cart-items" id="cart-items"></ul>
+      <div class="cart-empty" id="cart-empty" hidden>
+        <span class="empty-ico"><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-bag"/></svg></span>
+        <p><strong>Tu pedido está vacío</strong></p>
+        <p>Agrega algo del menú con el botón +.</p>
+      </div>
 
-            <h3 class="beverage-group-subtitle">Grupales</h3>
-            <div class="product-grid">
-                <div class="product-card">
-                    <img src="Images\coca_litro_y_medio.webp"
-                        alt="Coca Cola Litro y Medio">
-                    <div class="product-info">
-                        <h3>Coca Cola Litro y Medio</h3>
-                        <p>Para compartir en la mesa.</p>
-                        <span class="price">$8.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="https://distribuidoranikoll.com/wp-content/uploads/2023/04/Bebidas-Hidratantes-Distribuidora-Nikoll-5-1.jpg"
-                        alt="Postobon Litro y Medio">
-                    <div class="product-info">
-                        <h3>Postobon Litro y Medio</h3>
-                        <p>El sabor que te gusta, en tamaño grande.</p>
-                        <span class="price">$7.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\jugo_hit_litro_y_medio.jpg"
-                        alt="Jugo Hit Litro y Medio">
-                    <div class="product-info">
-                        <h3>Jugo Hit Litro y Medio</h3>
-                        <p>Jugo de frutas para toda la familia.</p>
-                        <span class="price">$7.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\pony_malta_litro_y_medio.jpg"
-                        alt="Pony Malta Litro y Medio">
-                    <div class="product-info">
-                        <h3>Pony Malta Litro y Medio</h3>
-                        <p>La bebida de los campeones, para compartir.</p>
-                        <span class="price">$7.000</span>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <img src="Images\quatro_litro_y_medio.png"
-                        alt="Cuatro Litro y Medio">
-                    <div class="product-info">
-                        <h3>Quatro Litro y Medio</h3>
-                        <p>El clásico que nunca pasa de moda.</p>
-                        <span class="price">$7.000</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+      <form id="order-form" novalidate>
+        <fieldset class="tipo" id="tipo-fieldset">
+          <legend>¿Cómo quieres tu pedido?</legend>
+          <p class="mesa-fixed" id="mesa-fixed" hidden></p>
+          <div class="seg" id="seg">
+            <input type="radio" name="tipo" id="tipo-mesa" value="mesa" checked>
+            <label for="tipo-mesa">En mesa</label>
+            <input type="radio" name="tipo" id="tipo-domicilio" value="domicilio">
+            <label for="tipo-domicilio">A domicilio</label>
+          </div>
+        </fieldset>
 
-    <footer class="footer">
-        <p>ORDENE AHORA! <strong>321 2915763</strong></p>
-        <p><strong>Costo de domicilio: $1.000 COP</strong></p>
-        <p>&copy; 2026 RushBurger. Todos los derechos reservados.</p>
-    </footer>
+        <div class="field" id="f-mesa">
+          <label for="mesa-num">Número de mesa</label>
+          <input id="mesa-num" name="mesa" type="number" inputmode="numeric" min="1" max="99" placeholder="Ej: 4">
+          <p class="field-error" id="err-mesa" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-nombre" id="l-nombre">Tu nombre (opcional)</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="60">
+          <p class="field-error" id="err-nombre" role="alert"></p>
+        </div>
+        <div id="f-domicilio" hidden>
+          <div class="field">
+            <label for="f-tel">Teléfono</label>
+            <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="3001234567" maxlength="14">
+            <p class="field-error" id="err-tel" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-dir">Dirección de entrega</label>
+            <input id="f-dir" name="direccion" type="text" autocomplete="street-address" maxlength="120" placeholder="Calle, número, barrio, indicaciones">
+            <p class="field-error" id="err-dir" role="alert"></p>
+          </div>
+          <p class="hint">El domicilio cuesta $1.000. Pagas al recibir.</p>
+        </div>
+      </form>
+    </div>
+    <div class="sheet-foot">
+      <dl class="totals" aria-live="polite" aria-atomic="true">
+        <div><dt>Subtotal</dt><dd id="t-sub">$0</dd></div>
+        <div id="t-dom-row" hidden><dt>Domicilio</dt><dd id="t-dom">$1.000</dd></div>
+        <div class="totals-total"><dt>Total</dt><dd id="t-total">$0</dd></div>
+      </dl>
+      <button type="submit" form="order-form" class="btn btn-primary btn-block" id="submit-order">Enviar pedido</button>
+      <p class="field-error" id="err-submit" role="alert"></p>
+    </div>
+  </section>
+</div>
 
-    <script>
-        // Animaciones sutiles al hacer scroll
-        ScrollReveal().reveal('.product-card', {
-            delay: 200,
-            distance: '50px',
-            origin: 'bottom',
-            interval: 100
-        });
-        ScrollReveal().reveal('.category-title', {
-            delay: 100,
-            distance: '30px',
-            origin: 'left'
-        });
-        ScrollReveal().reveal('.beverage-group-subtitle', {
-            delay: 100,
-            distance: '30px',
-            origin: 'left'
-        });
+<!-- Confirmación y seguimiento del pedido -->
+<section class="confirm" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" tabindex="-1" hidden>
+  <div class="confirm-inner">
+    <button type="button" class="round-btn round-btn-flat confirm-x" id="confirm-x" aria-label="Cerrar seguimiento">
+      <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <div class="confirm-hero">
+      <span class="confirm-badge" id="confirm-badge" data-state="recibido"><svg class="ico" width="28" height="28" aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h2 id="confirm-title">Pedido <span id="confirm-num">#0</span></h2>
+      <p class="confirm-state" id="confirm-eyebrow">Pedido enviado</p>
+      <p class="confirm-where" id="confirm-where"></p>
+    </div>
+    <p class="confirm-status" id="confirm-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <ol class="timeline" id="steps" aria-label="Estado del pedido"></ol>
+    <div class="receipt">
+      <ul class="confirm-items" id="confirm-items"></ul>
+      <p class="confirm-total"><span>Total</span><strong id="confirm-total">$0</strong></p>
+    </div>
+    <div class="confirm-actions" id="confirm-actions">
+      <button type="button" class="btn btn-primary btn-block" id="confirm-back">Volver al menú</button>
+      <a class="btn btn-ghost btn-block" href="tel:+573212915763">Llamar al local</a>
+    </div>
+  </div>
+</section>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        // Lógica para la barra de navegación pegajosa
-        window.onscroll = function () { stickyNav() };
-        var hero = document.querySelector('.hero');
-        var navbar = document.getElementById("menu-nav");
-        var sticky = hero.offsetHeight;
-
-        function stickyNav() {
-            if (window.pageYOffset >= sticky) {
-                navbar.classList.add("sticky");
-            } else {
-                navbar.classList.remove("sticky");
-            }
-        }
-    </script>
+<script type="module" src="js/app.js"></script>
 </body>
-
 </html>
-
-
